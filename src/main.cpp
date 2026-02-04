@@ -308,18 +308,13 @@ void opcontrol() {
   
     
 
-    if(master.get_digital( DIGITAL_R1))
+    if(master.get_digital_new_press( DIGITAL_R1))
     {
-      
-     // cargador.extend();
-      lift1.extend();
-      lift2.extend();
+       tapa.toggle();
+    
+    
     }
-    else if (master.get_digital(DIGITAL_R2)) {
-     // cargador.retract();
-      lift1.retract();
-      lift2.retract();
-    }
+
     
 
     if(master.get_digital( DIGITAL_DOWN))
@@ -335,20 +330,15 @@ void opcontrol() {
     
     }
 
-    if(master.get_digital( DIGITAL_L1))
+    if(master.get_digital_new_press( DIGITAL_L1))
     {
-        tapa.extend();
- 
-     // cargador.extend();
+         lift1.toggle();
+      lift2.toggle();
     
  
     }
-    else if (master.get_digital(DIGITAL_L2)) {
-     // cargador.retract();
-      tapa.retract();
-     
-    
-    }
+
+  
   
           
           pros::lcd::print(5, "Color: %lf \n", optico.get_hue());
